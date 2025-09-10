@@ -1,0 +1,28 @@
+DISCRIPTION:
+A simple Python-based chat application using sockets that allows two users to send and receive messages in real-time. It demonstrates basic client-server communication.
+CODING:
+# Server Code
+import socket
+
+server = socket.socket()
+server.bind(('localhost', 9999))
+server.listen(1)
+print("Waiting for connection...")
+conn, addr = server.accept()
+print("Connected to:", addr)
+
+while True:
+    msg = input("You: ")
+    conn.send(msg.encode())
+    print("Friend:", conn.recv(1024).decode())
+
+# Client Code
+import socket
+
+client = socket.socket()
+client.connect(('localhost', 9999))
+
+while True:
+    print("Friend:", client.recv(1024).decode())
+    msg = input("You: ")
+    client.send(msg.encode())
